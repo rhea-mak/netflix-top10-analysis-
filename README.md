@@ -74,6 +74,7 @@ Every Tableau chart was checked against its SQL result (e.g. status bar totals a
 
 - A Tableau LOD expression (`{ FIXED [Type], [Title] : MAX([Cumulative Weeks In Top 10]) }`) turns weekly rows into one value per title.
 - A country version with a dropdown shows the longest runs in each country. In the UK, *KPop Demon Hunters* leads (45 weeks), followed by *Ms. Rachel: Season 1* (43 weeks), and several Christmas films build up weeks by returning every December.
+- A KPI tile on the dashboard ("Films drop out faster") shows the share of titles gone after 1 week: **Films 37.1%** vs **TV 31.8%**. It uses the calculated field `COUNTD(IF [weeks per title] = 1 THEN [Title] END) / COUNTD([Title])`, which counts titles whose whole run was 1 week and divides by all titles, and it updates with the dashboard's Date range filter.
 
 ![Longest runs](images/q1_longest_runs.png)
 ![Films vs TV](images/q1_films_vs_tv.png)

@@ -4,7 +4,7 @@ An analysis of Netflix's official weekly Top 10 data (July 2021 to December 2026
 
 **Interactive dashboard:** [Netflix Top 10 Analysis on Tableau Public](https://public.tableau.com/shared/TWTF7MR8Q?:display_count=n&:origin=viz_share_link)
 
-![Dashboard preview](<img width="859" height="643" alt="image" src="https://github.com/user-attachments/assets/b845576b-4968-41c5-adf3-e1f41315a3a4" />
+![Dashboard preview](https://github.com/user-attachments/assets/b845576b-4968-41c5-adf3-e1f41315a3a4)
 )
 
 ---

@@ -2,9 +2,9 @@
 
 An analysis of Netflix's official weekly Top 10 data (July 2021 to December 2026) using **BigQuery SQL** and **Tableau Public**. 
 
-**Interactive dashboard:** [Netflix Top 10 Analysis on Tableau Public](https://public.tableau.com/views/NetflixAnalysis_17983055391000/Doestheworldwatchthesame?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
+**Interactive dashboard:** [Netflix Top 10 Analysis on Tableau Public](https://public.tableau.com/shared/TWTF7MR8Q?:display_count=n&:origin=viz_share_link)
 
-![Dashboard preview](<img width="872" height="632" alt="image" src="https://github.com/user-attachments/assets/f387097f-a916-4835-a53c-3f0f26aa4d69" />
+![Dashboard preview](<img width="859" height="643" alt="image" src="https://github.com/user-attachments/assets/b845576b-4968-41c5-adf3-e1f41315a3a4" />
 )
 
 ---
@@ -39,7 +39,6 @@ Official data from [Netflix Top 10](https://www.netflix.com/tudum/top10) (Downlo
 
 - **BigQuery** (free sandbox): data checks, cleaning view, join and analysis queries
 - **Tableau Public**: charts and dashboard
-- **Google Docs**: a step-by-step log of every query, result and decision ([methodology log](docs/methodology.pdf))
 
 ---
 
@@ -77,8 +76,6 @@ Every Tableau chart was checked against its SQL result (e.g. status bar totals a
 - A country version with a dropdown shows the longest runs in each country. In the UK, *KPop Demon Hunters* leads (45 weeks), followed by *Ms. Rachel: Season 1* (43 weeks), and several Christmas films build up weeks by returning every December.
 - A KPI tile on the dashboard ("Films drop out faster") shows the share of titles gone after 1 week: **Films 37.1%** vs **TV 31.8%**. It uses the calculated field `COUNTD(IF [weeks per title] = 1 THEN [Title] END) / COUNTD([Title])`, which counts titles whose whole run was 1 week and divides by all titles, and it updates with the dashboard's Date range filter.
 
-![Longest runs](images/q1_longest_runs.png)
-![Films vs TV](images/q1_films_vs_tv.png)
 
 ### Q2. What share of viewing goes to English vs non-English titles?
 
@@ -89,7 +86,6 @@ Every Tableau chart was checked against its SQL result (e.g. status bar totals a
 
 Uses a window function, `SUM(SUM(weekly_hours_viewed)) OVER ()`, to get each group's share of the grand total.
 
-![English vs non-English](images/q2_english_share.png)
 
 ### Q3. How closely does each country's Top 10 follow the global Top 10?
 
@@ -110,8 +106,6 @@ Two matching methods were compared:
 - Films spread between countries more slowly than TV (+20.1 vs +12.8 points).
 - The data shows where a title charted, not where it was made, so this does not measure "local" titles.
 
-![Same week map](images/q3_same_week_map.png)
-![Any week map](images/q3_any_week_map.png)
 
 ### Q4. Which titles got the most views in their first 91 days?
 
@@ -125,9 +119,6 @@ Two matching methods were compared:
 - *KPop Demon Hunters* is the most-viewed title of all (325.1M views), ahead of *Squid Game: Season 1* (265.2M) and *Wednesday: Season 1* (252.1M).
 - Films and TV reach similar audiences overall (2.63B vs 2.55B views).
 
-![All-time films](images/q4_alltime_films.png)
-![All-time TV](images/q4_alltime_tv.png)
-
 ### Q5. Are some months stronger for Top 10 viewing?
 
 Average weekly hours viewed per Top 10 title, all years combined:
@@ -139,7 +130,6 @@ Average weekly hours viewed per Top 10 title, all years combined:
 
 TV collects more hours than films every month because seasons are longer, so the shape of each line matters more than the gap between them.
 
-![Seasonality](images/q5_seasonality.png)
 
 ---
 
@@ -151,11 +141,6 @@ TV collects more hours than films every month because seasons are longer, so the
 - **Uneven months:** the data starts in July 2021 and ends on 20 December 2026, so January to June have one year less data and December 2026 is incomplete.
 - **All-time list:** only 40 titles, some released before the weekly data starts. These figures are never combined with weekly figures.
 
-## Next steps
-
-- **Decay analysis:** how quickly viewing falls after a title's debut week (needs window functions such as `FIRST_VALUE`).
-- **What drives the December peak:** check which titles are behind it, e.g. holiday films vs big new releases.
-- **UK spotlight:** compare the UK with the US, India and South Korea in more detail.
 
 ---
 
@@ -174,14 +159,12 @@ netflix-top10-analysis/
 │   ├── 07_q3_country_vs_global.sql
 │   ├── 08_q4_alltime_views.sql
 │   └── 09_q5_seasonality.sql
-├── images/
-│   └── (dashboard and chart screenshots)
-└── docs/
-    └── methodology.pdf   (full step-by-step log)
+
+
 ```
 
 ## About me
 
 I'm moving from Customer Success (SaaS) into data analytics. This project combines SQL, data validation and dashboard design with the business framing I used every day with clients: turning data into decisions.
 
-[LinkedIn](ADD-LINKEDIN-LINK-HERE)
+[LinkedIn](https://www.linkedin.com/in/rhea-m-69908496/)

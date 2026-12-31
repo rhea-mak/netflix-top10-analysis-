@@ -2,9 +2,10 @@
 
 An analysis of Netflix's official weekly Top 10 data (July 2021 to December 2026) using **BigQuery SQL** and **Tableau Public**. 
 
-**Interactive dashboard:** [Netflix Top 10 Analysis on Tableau Public](ADD-DASHBOARD-LINK-HERE)
+**Interactive dashboard:** [Netflix Top 10 Analysis on Tableau Public](https://public.tableau.com/views/NetflixAnalysis_17983055391000/Doestheworldwatchthesame?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link)
 
-![Dashboard preview](images/dashboard.png)
+![Dashboard preview](<img width="872" height="632" alt="image" src="https://github.com/user-attachments/assets/f387097f-a916-4835-a53c-3f0f26aa4d69" />
+)
 
 ---
 
